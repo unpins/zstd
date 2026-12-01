@@ -52,7 +52,6 @@ The [Releases](https://github.com/unpins/zstd/releases) page has standalone bina
 ## Build notes
 
 - **Multicall:** one `zstd` binary; `unzstd`/`zstdcat`/`zstdmt` are `argv[0]`-dispatch aliases (`unpin install zstd` creates the command names). The shell-script wrappers (`zstdgrep`/`zstdless`) are dropped under the single-binary policy.
-- **Windows:** built with mingw-w64.
 - **Man pages:** the `zstd`/`unzstd`/`zstdcat`/`zstdmt` pages are embedded; read with `unpin man zstd`.
 - **Not included:** compressing to or reading gzip, xz, lzma and lz4 (`--format=gzip|xz|lzma|lz4`), and decoding frames older than format v0.8 (zstd v0.5–v0.7). The nixpkgs build leaves all of them off.
 - **Tests:** upstream's `playTests` suite runs during the build on the targets the build machine can execute (the native Linux and macOS builds, and Linux i686). Windows and the other cross targets get the `--version` smoke test only.
